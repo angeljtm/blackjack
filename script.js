@@ -1,17 +1,24 @@
 let deck = [];
 let playerHand = [];
 let dealerHand = [];
+let wins = 0;
+let losses = 0;
+let ties = 0;
 
 const dealerCards = document.getElementById('dealer-cards');
 const playerCards = document.getElementById('player-cards');
 const dealerScore = document.getElementById('dealer-score');
 const playerScore = document.getElementById('player-score');
 const message = document.getElementById('message');
+const statLosses = document.getElementById('losses');
+const statWins = document.getElementById('wins');
+const statTies = document.getElementById('ties');
 
 const dealBtn = document.getElementById('deal-btn');
 const hitBtn = document.getElementById('hit-btn');
 const standBtn = document.getElementById('stand-btn');
 const restartBtn = document.getElementById('restart-btn');
+const resetStatsBtn = document.getElementById('reset-stats-btn');
 
 // Deck & Hand Functions
 function createDeck() {
@@ -66,6 +73,7 @@ function startGame() {
   hitBtn.disabled = false;
   standBtn.disabled = false;
   restartBtn.disabled = false;
+  resetStatsBtn.disabled = false;
 
   message.textContent = "Your move!";
 }
@@ -76,6 +84,8 @@ function hit() {
 
   if (handValue(playerHand) > 21) {
     message.textContent = "You busted! Dealer wins";
+    losses++;
+    statUI();
     endGame();
   }
 }
@@ -91,13 +101,17 @@ function stand() {
 
   if (dealerVal > 21 || playerVal > dealerVal) {
     message.textContent = "You win!";
+    wins++;
   } else if (playerVal === dealerVal) {
     message.textContent = "Push! It's a tie.";
+    ties++;
   } else {
     message.textContent = "Dealer wins!";
+    losses++;
   }
 
   updateUI();
+  statUI()
   endGame();
 }
 
@@ -122,6 +136,14 @@ function restart() {
   restartBtn.disabled = true;
 }
 
+//function will reset the stats back to 0
+function resetStats(){
+  wins = 0;
+  losses = 0;
+  ties = 0;
+  statUI();
+}
+
 function updateUI() {
   dealerCards.textContent = dealerHand.map(c => c.value + c.suit).join(" ");
   playerCards.textContent = playerHand.map(c => c.value + c.suit).join(" ");
@@ -129,8 +151,16 @@ function updateUI() {
   playerScore.textContent = "You: " + handValue(playerHand);
 }
 
+//function to update UI for stat tracking
+function statUI(){
+  statWins.textContent = "Wins: " + wins
+  statLosses.textContent =  "Losses: " + losses
+  statTies.textContent =  "Ties: " + ties
+}
+
 // Event Listeners
 dealBtn.addEventListener('click', startGame);
 hitBtn.addEventListener('click', hit);
 standBtn.addEventListener('click', stand);
 restartBtn.addEventListener('click', restart);
+resetStatsBtn.addEventListener('click', resetStats)
