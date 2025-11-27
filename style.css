@@ -12,7 +12,7 @@ h1 {
 }
 
 #table {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(100, 0, 0, 0.6);
   border-radius: 10px;
   padding: 20px;
   margin: auto;
@@ -56,22 +56,13 @@ h1 {
 }
 
 #stats-area {
-  width: 110px;
-  font-size: 15px;
-  text-align: center;
-  background-color: black;
-  border-radius: 8px;
-  padding: 10px 0;
-  position: absolute;
-  right: 40px;
-  top: 130px;
+  background: rgba(0, 0, 0, 1);
+  border-radius: 10px;
+  padding: 10px;
+  margin: auto;
+  max-width: 75px;
+  line-height: 1px;
 }
 
-#stats-area h3, #stats-area p {
-  margin: 3px 0;
-  line-height: 1.1;
-}
 
-#stats-area h3 {
-  margin-top: 0;
-}
+

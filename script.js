@@ -153,12 +153,12 @@ function updateUI() {
 
 //function to update UI for stat tracking
 function statUI(){
-  statWins.textContent = "Wins: " + wins
-  statLosses.textContent =  "Losses: " + losses
-  statTies.textContent =  "Ties: " + ties
+  statWins.textContent = "Wins: " + wins;
+  statLosses.textContent =  "Losses: " + losses;
+  statTies.textContent =  "Ties: " + ties;
 }
 
-// Event Listeners
+//event listeners
 dealBtn.addEventListener('click', startGame);
 hitBtn.addEventListener('click', hit);
 standBtn.addEventListener('click', stand);
